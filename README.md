@@ -10,6 +10,15 @@ query image -> [optional YOLO crop] -> vision encoder (CLIP, LoRA fine-tuned, as
 
 The YOLO crop is off by default because it did not help on SOP, and the API does not use it. The encoder can be CLIP or DINOv2 small. CLIP is more accurate and is the one used in the examples below. DINOv2 small is a quarter of the size and keeps most of the accuracy, see `RESULTS.md`.
 
+## Results at a glance
+
+- LoRA fine-tuned CLIP raised recall@1 from 0.604 to 0.831 on the Stanford Online Products test split (one seed).
+- DINOv2 small reaches recall@1 0.809 with a quarter of the parameters.
+- Training took about 17 minutes on an RTX 3060. The API answers in 50 to 70 ms per request on CPU.
+- A YOLO crop before embedding did not help, so it is off by default.
+
+Details and caveats are in RESULTS.md.
+
 ## Status
 
 | Milestone | Scope | State |
